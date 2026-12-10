@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mañanitas a la Virgen de Guadalupe · 12 de diciembre</title>
+<meta name="description" content="Con mucha alegría te invitamos a celebrar a la Virgen de Guadalupe. 12 de diciembre, 7:30 am, Base de Servitur en Jilotepec.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-1:#5a0b12;
+    --verde-2:#8e1520;
+    --verde-3:#b11f2b;
+    --oro:#f3d98b;
+    --oro-2:#e9c46a;
+    --oro-osc:#b8913a;
+    --crema:#fff8e1;
+    --azul:#3b93b8;
+    --azul-osc:#2a6f8f;
+    --rosa:#e2876a;
+    --piel:#f7d6bd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--verde-1)}
+  body{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    color:var(--crema);
+    background:radial-gradient(ellipse at top,#b5222f 0%,var(--verde-2) 35%,var(--verde-1) 100%);
+    background-color:var(--verde-1);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* ---------- Estrellas de fondo ---------- */
+  #cielo{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .estrella{
+    position:absolute;
+    width:var(--s);height:var(--s);
+    background:var(--oro);
+    clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+    opacity:.2;
+    animation:brillo var(--d) ease-in-out infinite;
+    animation-delay:var(--delay);
+    filter:drop-shadow(0 0 6px rgba(243,217,139,.8));
+  }
+  @keyframes brillo{
+    0%,100%{opacity:.15;transform:scale(.7) rotate(0deg)}
+    50%{opacity:1;transform:scale(1.1) rotate(20deg)}
+  }
+
+  /* ---------- Tarjeta principal ---------- */
+  main{
+    position:relative;z-index:1;
+    max-width:560px;margin:0 auto;padding:40px 18px 60px;
+  }
+  .tarjeta{
+    position:relative;
+    background:linear-gradient(180deg,rgba(142,21,32,.93),rgba(90,11,18,.96));
+    border-radius:28px;
+    padding:46px 28px 40px;
+    text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(243,217,139,.25);
+    overflow:hidden;
+  }
+  .tarjeta::before{ /* marco dorado interior */
+    content:"";position:absolute;inset:12px;border-radius:20px;
+    border:1.5px solid rgba(243,217,139,.55);
+    pointer-events:none;
+  }
+  .tarjeta::after{
+    content:"";position:absolute;inset:18px;border-radius:16px;
+    border:1px dashed rgba(243,217,139,.25);
+    pointer-events:none;
+  }
+  .esquina{position:absolute;width:46px;height:46px;opacity:.85}
+  .esquina.tl{top:6px;left:6px}
+  .esquina.tr{top:6px;right:6px;transform:scaleX(-1)}
+  .esquina.bl{bottom:6px;left:6px;transform:scaleY(-1)}
+  .esquina.br{bottom:6px;right:6px;transform:scale(-1,-1)}
+
+  .aparecer{opacity:0;transform:translateY(18px);transition:opacity .9s ease, transform .9s ease}
+  .visible .aparecer{opacity:1;transform:none}
+  .visible .aparecer:nth-child(2){transition-delay:.15s}
+  .visible .aparecer:nth-child(3){transition-delay:.3s}
+  .visible .aparecer:nth-child(4){transition-delay:.45s}
+  .visible .aparecer:nth-child(5){transition-delay:.6s}
+  .visible .aparecer:nth-child(6){transition-delay:.75s}
+
+  .titulo{
+    font-family:'Cinzel',serif;font-weight:700;
+    font-size:clamp(1.25rem,5.2vw,1.85rem);
+    letter-spacing:.08em;line-height:1.25;
+    background:linear-gradient(180deg,#fff6d8,var(--oro) 55%,var(--oro-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 2px 18px rgba(243,217,139,.18);
+  }
+  .divisor{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 12px;color:var(--oro)}
+  .divisor span{height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--oro))}
+  .divisor span:last-child{transform:scaleX(-1)}
+  .subtitulo{font-size:clamp(1.05rem,4vw,1.3rem);line-height:1.45;color:#fdf3d6}
+  .subtitulo .script{
+    display:block;font-family:'Great Vibes',cursive;
+    font-size:clamp(2.1rem,9vw,3rem);color:var(--oro);line-height:1.15;margin-top:4px;
+  }
+
+  /* ---------- Ilustración ---------- */
+  .aura{
+    position:relative;width:min(78%,330px);aspect-ratio:3/4.1;margin:22px auto 18px;
+  }
+  .rayos{
+    position:absolute;inset:0;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,#f7e2a2 0deg 7deg,#f0c978 7deg 14deg);
+    box-shadow:0 0 0 6px #fbefc6, 0 0 0 9px rgba(243,217,139,.35), 0 0 60px 10px rgba(243,217,139,.35);
+    overflow:hidden;
+  }
+  .rayos::before{
+    content:"";position:absolute;inset:-30%;
+    background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.35) 0deg 3deg,transparent 3deg 14deg);
+    animation:girar 60s linear infinite;
+  }
+  .rayos::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(255,250,230,.85) 0%,rgba(255,250,230,0) 60%);
+  }
+  @keyframes girar{to{transform:rotate(360deg)}}
+  .aura svg.virgen{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+  .respira{animation:respira 5s ease-in-out infinite;transform-origin:50% 60%}
+  @keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
+
+  .rosas{display:flex;justify-content:center;gap:6px;margin-top:-6px;margin-bottom:8px}
+  .rosas svg{width:34px;height:34px}
+
+  .mensaje{font-size:clamp(1.05rem,4vw,1.25rem);line-height:1.5;color:#fdf3d6;font-style:italic;max-width:360px;margin:0 auto}
+
+  .datos{
+    margin:22px auto 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;
+    max-width:400px;
+  }
+  .dato{display:flex;flex-direction:column;align-items:center}
+  .dato small{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.22em;color:var(--oro);opacity:.85}
+  .dato b{font-family:'Cinzel',serif;font-weight:500;font-size:clamp(1.4rem,6vw,2rem);color:#fff}
+  .dato.centro{
+    padding:6px 18px;border-left:1px solid rgba(243,217,139,.5);border-right:1px solid rgba(243,217,139,.5);
+  }
+  .dato.centro b{font-size:clamp(2.4rem,11vw,3.4rem);line-height:1;color:var(--oro)}
+  .lugar{
+    margin-top:16px;font-family:'Cinzel',serif;font-weight:500;
+    font-size:clamp(1.05rem,4.6vw,1.45rem);letter-spacing:.04em;color:#fff;
+  }
+  .lugar svg{width:16px;height:16px;vertical-align:-2px;margin-right:6px}
+
+  /* ---------- Cuenta regresiva ---------- */
+  .cuenta{
+    margin-top:28px;padding:22px 16px;border-radius:20px;
+    background:rgba(90,11,18,.75);
+    box-shadow:0 0 0 1px rgba(243,217,139,.3), 0 20px 40px rgba(0,0,0,.25);
+    text-align:center;backdrop-filter:blur(4px);
+  }
+  .cuenta h2{font-family:'Cinzel',serif;font-weight:500;font-size:.85rem;letter-spacing:.25em;color:var(--oro);margin-bottom:14px}
+  .reloj{display:flex;justify-content:center;gap:10px}
+  .unidad{min-width:64px;padding:10px 6px;border-radius:12px;background:rgba(255,248,225,.07);box-shadow:inset 0 0 0 1px rgba(243,217,139,.25)}
+  .unidad b{display:block;font-family:'Cinzel',serif;font-size:1.7rem;color:#fff}
+  .unidad span{font-size:.8rem;letter-spacing:.08em;color:var(--oro)}
+  .ya{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--oro)}
+
+  /* ---------- Disco de música ---------- */
+  .disco{
+    position:fixed;right:18px;bottom:18px;z-index:20;
+    width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;padding:0;
+    background:radial-gradient(circle at 35% 30%,#c83242,#9a1824 60%,#6e0f19);
+    box-shadow:0 8px 20px rgba(0,0,0,.4), 0 0 0 3px rgba(243,217,139,.55);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .2s ease, box-shadow .3s ease;
+  }
+  .disco::before{ /* surcos del disco */
+    content:"";position:absolute;inset:6px;border-radius:50%;
+    background:repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.06) 3px 4px);
+  }
+  .disco svg{position:relative;width:26px;height:26px}
+  .disco.sonando svg{animation:girar-disco 3s linear infinite}
+  .disco.sonando{box-shadow:0 8px 20px rgba(0,0,0,.4), 0 0 0 3px rgba(243,217,139,.9), 0 0 18px rgba(243,217,139,.6)}
+  .disco:not(.sonando)::after{ /* rayita de pausa */
+    content:"";position:absolute;width:34px;height:3px;border-radius:2px;background:#f3d98b;
+    transform:rotate(-45deg);box-shadow:0 0 0 2px #9a1824;
+  }
+  @keyframes girar-disco{to{transform:rotate(360deg)}}
+
+  /* ---------- Botón Cómo llegar ---------- */
+  .botones{display:flex;justify-content:center;margin-top:20px}
+  .btn{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    min-width:190px;padding:14px 26px;border-radius:16px;text-decoration:none;
+    font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.08em;
+    color:var(--verde-1);
+    background:linear-gradient(180deg,#fff3c8,var(--oro) 60%,var(--oro-2));
+    box-shadow:0 8px 18px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.7);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.7)}
+  .btn svg{width:24px;height:24px}
+
+  footer{text-align:center;margin-top:26px;font-size:1rem;color:rgba(253,243,214,.7);font-style:italic}
+  footer .script{font-family:'Great Vibes',cursive;font-size:1.6rem;color:var(--oro);font-style:normal;display:block}
+
+  @media (max-width:380px){
+    .tarjeta{padding:40px 18px 34px}
+    .unidad{min-width:54px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div id="cielo" aria-hidden="true"></div>
+
+<main id="contenido">
+  <article class="tarjeta">
+    <!-- adornos de esquina -->
+    <svg class="esquina tl" viewBox="0 0 50 50" fill="none" stroke="#f3d98b" stroke-width="1.4">
+      <path d="M4 30 C4 14 14 4 30 4"/><path d="M10 30 C10 18 18 10 30 10"/>
+      <circle cx="30" cy="4" r="2" fill="#f3d98b"/><circle cx="4" cy="30" r="2" fill="#f3d98b"/>
+      <path d="M16 16 l3 -6 l3 6 l-3 6z" fill="#f3d98b" stroke="none"/>
+    </svg>
+    <svg class="esquina tr" viewBox="0 0 50 50" fill="none" stroke="#f3d98b" stroke-width="1.4">
+      <path d="M4 30 C4 14 14 4 30 4"/><path d="M10 30 C10 18 18 10 30 10"/>
+      <circle cx="30" cy="4" r="2" fill="#f3d98b"/><circle cx="4" cy="30" r="2" fill="#f3d98b"/>
+      <path d="M16 16 l3 -6 l3 6 l-3 6z" fill="#f3d98b" stroke="none"/>
+    </svg>
+    <svg class="esquina bl" viewBox="0 0 50 50" fill="none" stroke="#f3d98b" stroke-width="1.4">
+      <path d="M4 30 C4 14 14 4 30 4"/><path d="M10 30 C10 18 18 10 30 10"/>
+      <circle cx="30" cy="4" r="2" fill="#f3d98b"/><circle cx="4" cy="30" r="2" fill="#f3d98b"/>
+      <path d="M16 16 l3 -6 l3 6 l-3 6z" fill="#f3d98b" stroke="none"/>
+    </svg>
+    <svg class="esquina br" viewBox="0 0 50 50" fill="none" stroke="#f3d98b" stroke-width="1.4">
+      <path d="M4 30 C4 14 14 4 30 4"/><path d="M10 30 C10 18 18 10 30 10"/>
+      <circle cx="30" cy="4" r="2" fill="#f3d98b"/><circle cx="4" cy="30" r="2" fill="#f3d98b"/>
+      <path d="M16 16 l3 -6 l3 6 l-3 6z" fill="#f3d98b" stroke="none"/>
+    </svg>
+
+    <div class="aparecer">
+      <h1 class="titulo">Invitación para<br>Mañanitas</h1>
+      <div class="divisor"><span></span>✦<span></span></div>
+    </div>
+
+    <p class="subtitulo aparecer">
+      Con mucha alegría te invitamos a celebrar a la
+      <span class="script">Virgen de Guadalupe</span>
+    </p>
+
+    <!-- Ilustración -->
+    <div class="aura aparecer">
+      <div class="rayos"></div>
+      <svg class="virgen" viewBox="0 0 300 410" aria-label="Ilustración de la Virgen de Guadalupe">
+        <defs>
+          <symbol id="st" viewBox="-10 -10 20 20">
+            <path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2Z" fill="#f8e6a6"/>
+          </symbol>
+          <linearGradient id="manto" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4aa3c6"/>
+            <stop offset="1" stop-color="#2f7fa3"/>
+          </linearGradient>
+          <linearGradient id="vestido" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eb9a7c"/>
+            <stop offset="1" stop-color="#d7775b"/>
+          </linearGradient>
+          <linearGradient id="luna" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbeec0"/>
+            <stop offset="1" stop-color="#eccf7c"/>
+          </linearGradient>
+        </defs>
+
+        <g class="respira">
+          <!-- luna -->
+          <path d="M70 352 Q150 410 230 352 Q150 382 70 352Z" fill="url(#luna)" stroke="#d6b45f" stroke-width="2"/>
+
+          <!-- manto -->
+          <path d="M150 58 C102 58 84 110 82 162 C80 226 66 290 54 350 L246 350 C234 290 220 226 218 162 C216 110 198 58 150 58Z"
+                fill="url(#manto)" stroke="#f6dc8e" stroke-width="5" stroke-linejoin="round"/>
+          <!-- forro interior del manto -->
+          <path d="M150 74 C114 74 102 116 102 160 C102 220 94 290 86 346 L214 346 C206 290 198 220 198 160 C198 116 186 74 150 74Z"
+                fill="#2a6f8f" opacity=".35"/>
+
+          <!-- vestido -->
+          <path d="M118 176 C116 238 110 300 104 348 L196 348 C190 300 184 238 182 176 C170 166 130 166 118 176Z"
+                fill="url(#vestido)"/>
+          <!-- pliegues del vestido -->
+          <path d="M140 250 C138 285 136 315 134 346 M160 250 C162 285 164 315 166 346" stroke="#c4664b" stroke-width="1.6" fill="none" opacity=".6"/>
+          <!-- cinta -->
+          <path d="M120 244 Q150 250 180 244" stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- detalles dorados del vestido -->
+          <g fill="#f6dc8e" opacity=".8">
+            <circle cx="128" cy="290" r="2.2"/><circle cx="150" cy="300" r="2.2"/><circle cx="172" cy="290" r="2.2"/>
+            <circle cx="138" cy="325" r="2.2"/><circle cx="162" cy="325" r="2.2"/><circle cx="150" cy="272" r="2.2"/>
+          </g>
+
+          <!-- cabello -->
+          <path d="M150 92 C120 92 108 120 108 148 L108 186 C116 168 122 138 150 126 C178 138 184 168 192 186 L192 148 C192 120 180 92 150 92Z" fill="#3b2418"/>
+
+          <!-- cuello -->
+          <rect x="141" y="160" width="18" height="18" rx="6" fill="#f0c4a6"/>
+
+          <!-- cara -->
+          <ellipse cx="150" cy="136" rx="27" ry="31" fill="#f7d6bd"/>
+          <!-- fleco -->
+          <path d="M122 132 C122 110 136 100 150 100 C164 100 178 110 178 132 C170 118 160 112 150 112 C140 112 130 118 122 132Z" fill="#3b2418"/>
+          <!-- ojos cerrados -->
+          <path d="M131 140 Q138 146 145 140" stroke="#3b2418" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M155 140 Q162 146 169 140" stroke="#3b2418" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <!-- mejillas -->
+          <ellipse cx="132" cy="152" rx="6" ry="3.6" fill="#f2a491" opacity=".6"/>
+          <ellipse cx="168" cy="152" rx="6" ry="3.6" fill="#f2a491" opacity=".6"/>
+          <!-- sonrisa -->
+          <path d="M144 156 Q150 161 156 156" stroke="#b55a47" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <!-- broche -->
+          <circle cx="150" cy="184" r="4" fill="#3a2a22"/>
+          <!-- manos en oración -->
+          <path d="M150 196 L138 226 Q150 232 162 226Z" fill="#f7d6bd" stroke="#e3b897" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M150 198 L150 228" stroke="#e3b897" stroke-width="1.4"/>
+          <!-- puños -->
+          <path d="M134 226 Q150 236 166 226 L168 232 Q150 242 132 232Z" fill="#f6dc8e"/>
+
+          <!-- estrellas del manto -->
+          <use href="#st" x="104" y="170" width="14" height="14"/>
+          <use href="#st" x="96" y="212" width="14" height="14"/>
+          <use href="#st" x="90" y="256" width="14" height="14"/>
+          <use href="#st" x="80" y="300" width="14" height="14"/>
+          <use href="#st" x="100" y="318" width="12" height="12"/>
+          <use href="#st" x="182" y="170" width="14" height="14"/>
+          <use href="#st" x="190" y="212" width="14" height="14"/>
+          <use href="#st" x="196" y="256" width="14" height="14"/>
+          <use href="#st" x="206" y="300" width="14" height="14"/>
+          <use href="#st" x="188" y="318" width="12" height="12"/>
+          <use href="#st" x="112" y="92" width="13" height="13"/>
+          <use href="#st" x="175" y="92" width="13" height="13"/>
+          <use href="#st" x="143" y="64" width="14" height="14"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="rosas aparecer" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><path d="M8 30 Q20 22 32 30" stroke="#3a8a4f" stroke-width="2" fill="none"/><ellipse cx="11" cy="31" rx="5" ry="2.5" fill="#3a8a4f" transform="rotate(-25 11 31)"/><ellipse cx="29" cy="31" rx="5" ry="2.5" fill="#3a8a4f" transform="rotate(25 29 31)"/><circle cx="20" cy="18" r="10" fill="#d9475a"/><path d="M14 18 Q20 10 26 18 Q20 24 14 18Z" fill="#b8303f"/><path d="M17 17 Q20 13 23 17" stroke="#f08c97" stroke-width="1.5" fill="none"/></svg>
+      <svg viewBox="0 0 40 40"><path d="M8 30 Q20 22 32 30" stroke="#3a8a4f" stroke-width="2" fill="none"/><ellipse cx="11" cy="31" rx="5" ry="2.5" fill="#3a8a4f" transform="rotate(-25 11 31)"/><ellipse cx="29" cy="31" rx="5" ry="2.5" fill="#3a8a4f" transform="rotate(25 29 31)"/><circle cx="20" cy="18" r="10" fill="#e25a6b"/><path d="M14 18 Q20 10 26 18 Q20 24 14 18Z" fill="#c23a4b"/><path d="M17 17 Q20 13 23 17" stroke="#f6a1aa" stroke-width="1.5" fill="none"/></svg>
+      <svg viewBox="0 0 40 40"><path d="M8 30 Q20 22 32 30" stroke="#3a8a4f" stroke-width="2" fill="none"/><ellipse cx="11" cy="31" rx="5" ry="2.5" fill="#3a8a4f" transform="rotate(-25 11 31)"/><ellipse cx="29" cy="31" rx="5" ry="2.5" fill="#3a8a4f" transform="rotate(25 29 31)"/><circle cx="20" cy="18" r="10" fill="#d9475a"/><path d="M14 18 Q20 10 26 18 Q20 24 14 18Z" fill="#b8303f"/><path d="M17 17 Q20 13 23 17" stroke="#f08c97" stroke-width="1.5" fill="none"/></svg>
+    </div>
+
+    <p class="mensaje aparecer">Nos reuniremos para agradecer por sus bendiciones.</p>
+
+    <div class="aparecer">
+      <div class="datos">
+        <div class="dato"><small>SÁBADO</small><b>Dic</b></div>
+        <div class="dato centro"><small>DÍA</small><b>12</b></div>
+        <div class="dato"><small>HORA</small><b>7:30</b><small>A.M.</small></div>
+      </div>
+      <p class="lugar">
+        <svg viewBox="0 0 24 24" fill="#f3d98b"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Base de Servitur en Jilotepec
+      </p>
+    </div>
+  </article>
+
+  <!-- Cuenta regresiva -->
+  <section class="cuenta">
+    <h2>FALTAN</h2>
+    <div class="reloj" id="reloj">
+      <div class="unidad"><b id="d">0</b><span>días</span></div>
+      <div class="unidad"><b id="h">0</b><span>horas</span></div>
+      <div class="unidad"><b id="m">0</b><span>min</span></div>
+      <div class="unidad"><b id="s">0</b><span>seg</span></div>
+    </div>
+  </section>
+
+  <!-- Botón Cómo llegar -->
+  <div class="botones">
+    <a class="btn" target="_blank" rel="noopener"
+       href="https://www.google.com/maps/search/?api=1&query=Servitur+Gran+Clas+Jilotepec">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#5a0b12" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-7.8 7-13a7 7 0 0 0-14 0c0 5.2 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Cómo llegar
+    </a>
+  </div>
+
+  <footer>
+    <span class="script">¡Te esperamos!</span>
+    Ven con el corazón lleno de fe y gratitud.
+  </footer>
+</main>
+
+<!-- Música: pon tu canción con el nombre cancion.mp3 junto a este index.html -->
+<audio id="cancion" src="cancion.mp3" preload="auto"></audio>
+<button class="disco" id="disco" aria-label="Pausar o reproducir la canción">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#f3d98b" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+
+<script>
+  /* ---------- Estrellas aleatorias ---------- */
+  const cielo = document.getElementById('cielo');
+  const total = window.innerWidth < 600 ? 40 : 70;
+  for (let i = 0; i < total; i++) {
+    const e = document.createElement('div');
+    e.className = 'estrella';
+    const size = Math.random() < .15 ? 18 + Math.random()*12 : 6 + Math.random()*10;
+    e.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${size}px;--d:${2.5+Math.random()*4}s;--delay:${-Math.random()*6}s`;
+    cielo.appendChild(e);
+  }
+
+  /* ---------- Animación de entrada ---------- */
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('contenido').classList.add('visible'), 150);
+  });
+
+  /* ---------- Cuenta regresiva ---------- */
+  const evento = new Date('2026-12-12T07:30:00-06:00');
+  const pad = n => String(n).padStart(2, '0');
+  function tick(){
+    const diff = evento - new Date();
+    if (diff <= 0) {
+      document.getElementById('reloj').innerHTML = '<p class="ya">¡Hoy celebramos a la Virgencita!</p>';
+      clearInterval(timer);
+      return;
+    }
+    document.getElementById('d').textContent = Math.floor(diff / 864e5);
+    document.getElementById('h').textContent = pad(Math.floor(diff / 36e5) % 24);
+    document.getElementById('m').textContent = pad(Math.floor(diff / 6e4) % 60);
+    document.getElementById('s').textContent = pad(Math.floor(diff / 1e3) % 60);
+  }
+  const timer = setInterval(tick, 1000); tick();
+
+  /* ---------- Música ---------- */
+  const INICIO = 0; // el archivo cancion.mp3 ya empieza en el segundo 15 de la canción original
+  const audio = document.getElementById('cancion');
+  const disco = document.getElementById('disco');
+  let pausadaPorUsuario = false;
+  audio.volume = 0.8;
+
+  audio.addEventListener('loadedmetadata', () => { if (audio.currentTime < INICIO) audio.currentTime = INICIO; });
+  // al repetirse, vuelve a empezar en el segundo 15
+  audio.loop = false;
+  audio.addEventListener('ended', () => { audio.currentTime = INICIO; audio.play(); });
+
+  function reproducir(){
+    if (audio.currentTime < INICIO) audio.currentTime = INICIO;
+    return audio.play().then(() => disco.classList.add('sonando')).catch(() => {});
+  }
+  disco.addEventListener('click', e => {
+    e.stopPropagation();
+    if (audio.paused) { pausadaPorUsuario = false; reproducir(); }
+    else { pausadaPorUsuario = true; audio.pause(); disco.classList.remove('sonando'); }
+  });
+
+  // Intenta sonar en automático
+  reproducir();
+  // Si el celular lo bloquea, arranca con el primer toque o movimiento en la página
+  const arrancar = () => {
+    if (audio.paused && !pausadaPorUsuario) reproducir();
+    ['pointerdown','click','touchstart','touchend','scroll','wheel','keydown'].forEach(ev => window.removeEventListener(ev, arrancar));
+  };
+  ['pointerdown','click','touchstart','touchend','scroll','wheel','keydown'].forEach(ev => window.addEventListener(ev, arrancar, {passive:true}));
+  audio.addEventListener('error', () => { disco.style.display = 'none'; });
+</script>
+</body>
+</html>
